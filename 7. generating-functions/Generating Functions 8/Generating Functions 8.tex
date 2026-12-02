@@ -99,9 +99,13 @@ Marking each set with $u$, we get
 \[
     = \frac{1/(1 + u)}{1 - \frac{u}{1 + u} e^z} = \sum_{n \ge 0} \frac{u^n}{(1 + u)^{n + 1}} e^{nz} = \sum_{n \ge 0} \frac{u^n}{(1 + u)^{n + 1}} \sum_{k \ge 0} \frac{(nz)^k}{k!}.
 \]
-Extracting the coefficient of $z^n$,
+Extracting the coefficient of $z^m$,
 \[
-    [z^n]R(z, u) = \frac{u^n}{(1 + u)^{n + 1}} \sum_{k \ge 0} \frac{n^k}{}
+    [z^m]R(z, u) = \sum_{n \ge 0} \frac{u^n}{(1 + u)^{n + 1}} \cdot \frac{n^m}{m!},
+\]
+so the number of ordered set partitions of an $m$-element set, with $u$ marking the number of blocks, is
+\[
+    m![z^m]R(z, u) = \sum_{n \ge 0} \frac{n^m u^n}{(1 + u)^{n + 1}}.
 \]
 
 \problem{5}
