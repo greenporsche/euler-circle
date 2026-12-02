@@ -1,0 +1,187 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pgffor}
+
+\foreach \x in {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z}{
+  \expandafter\xdef\csname mc\x\endcsname{\noexpand\mathcal{\x}}
+}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\newcommand{\seq}{\mathrm{SEQ}}
+\newcommand{\set}{\mathrm{SET}}
+\newcommand{\cyc}{\mathrm{CYC}}
+
+\newcommand{\bigp}[1]{\left(#1\right)}
+\newcommand{\ang}[1]{\langle #1 \rangle}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\problem}[1]{\section*{Problem #1}}
+\renewcommand{\part}[1]{\subsection*{Part (#1)}}
+
+
+\title{Generating Functions 9}
+\author{Siddharth K}
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+
+\problem{4}
+Since every cycle must have size $> b$, the EGF for cycles with size $> b$ is
+\[
+  \sum_{k > b} \frac{z^k}{k} = \log \frac{1}{1 - z} - \sum_{k = 0}^b \frac{z^k}{k}.
+\]
+A set of such cycles gives
+\[
+    \exp\bigp{\log \frac{1}{1 - z} - \sum_{k = 0}^b \frac{z^k}{k}} =  \frac{1}{1 - z} \exp \bigp{-\sum_{k = 1}^{b - 1} \frac{z^k}{k}}.
+\]
+
+\problem{5}
+Let $W$ be the generating function for all reduced words, $A_j$ for reduced words ending in $a_j$, and $B_j$ for reduced words ending in $b_j$. Since every nonempty word ends in one of these letters,
+\[
+    W = 1 + \sum_{j = 1}^r (A_j + B_j).
+\]
+We can append $a_j$ to any reduced word unless it ends in $\overline{a}_j$, and similarly we can append $\overline{a}_j$ to any reduced word not ending in $a_j$, so
+\[
+    A_j = u_j (W - B_j),
+\]
+and
+\[
+    B_j = \overline{u}_j (W - A_j).
+\]
+Solving the system gives
+\[
+    A_j = \frac{u_j(1 - \overline{u}_j)}{1 - u_j\overline{u}_j} W, \qquad B_j = \frac{\overline{u}_j(1 - u_j)}{1 - u_j\overline{u}_j} W.
+\]
+Substituting into the earlier equation gives
+\[
+    W = 1 + W\sum_{j = 1}^r \frac{u_j + \overline{u}_j - 2u_j\overline{u}_j}{1 - u_j\overline{u}_j},
+\]
+so
+\[
+    W = \bigp{1 - \sum_{j = 1}^r \frac{u_j + \overline{u}_j - 2u_j\overline{u}_j}{1 - u_j\overline{u}_j}}^{-1}.
+\]
+
+\problem{6}
+Since all letters commute, we can rearrange the letters in a word so that letters of the same type are grouped together. So a reduced word cannot contain both $a_j$ and $\overline{a}_j$ for any $j$. So there are three possibilities: neither $a_j$ nor $\overline{a}_j$ occur, $a_j$ occurs at least once, or $\overline{a}_j$ occurs at least once. So the generating function is
+\[
+    W_j = 1 + \sum_{k \ge 1} u_j^k + \sum_{k \ge 1} \overline{u}_j^k = 1 + \frac{u_j}{1 - u_j} + \frac{\overline{u}_j}{1 - \overline{u}_j}
+\]
+\[
+    = \frac{1}{1 - u_j} + \frac{1}{1 - \overline{u}_j} - 1 = \frac{1 - u_j\overline{u}_j}{(1 - u_j)(1 - \overline{u}_j)}.
+\]
+Since the choices for each pair are independent, we multiply their generating functions:
+\[
+    W = \prod_{j = 1}^r \frac{1 - u_j\overline{u}_j}{(1 - u_j)(1 - \overline{u}_j)}.
+\]
+
+\problem{7}
+Let $K(z, u)$ be the generating function for Carlitz compositions, excluding the empty composition. We can construct one in two ways: start with a single summand,
+\[
+    \sum_{k \ge 1} z^ku^k = \frac{zu}{1 - zu},
+\]
+or append a summand to an existing Carlitz composition. But we must subtract the cases where the new summand equals the last summand. Since a composition of size $n$ ending in $k$ contributes $z^nu^k$, Appending another $k$ changes it to $z^n(zu)^k$, which is counted by $K(z, zu)$. So the generating function satisfies
+\[
+    K(z, u) = (1 + K(z, 1))\frac{zu}{1 - zu} - K(z, zu).
+\]
+If we substitute $u$ with $zu$, we get
+\[
+    K(z, zu) = (1 + K(z, 1))\frac{z^2u}{1 - z^2u} - K(z, z^2u).
+\]
+Substituting into the first equation gives
+\[
+    K(z, u) = (1 + K(z, 1))\bigp{\frac{zu}{1 - zu} - \frac{z^2u}{1 - z^2u}} + K(z, z^2u).
+\]
+Repeatedly iterating gives
+\[
+    K(z, u) = (1 + K(z, 1))\sum_{j \ge 1} (-1)^{j - 1} \frac{z^ju}{1 - z^ju}.
+\]
+Setting $u = 1$,
+\[
+    K(z, 1) = (1 + K(z, 1))\sum_{j \ge 1} (-1)^{j - 1} \frac{z^j}{1 - z^j}.
+\]
+Let
+\[
+    S(z) = \sum_{j \ge 1} (-1)^{j - 1} \frac{z^j}{1 - z^j},
+\]
+so
+\[
+    K(z, 1) = S(z) + K(z, 1)S(z),
+\]
+\[
+    K(z, 1) = \frac{S(z)}{1 - S(z)}.
+\]
+Including the empty composition,
+\[
+    K(z) = 1 + K(z, 1) = \frac{1}{1 - S(z)}
+\]
+\[
+    = \bigp{1 - \sum_{j \ge 1} (-1)^{j - 1} \frac{z^j}{1 - z^j}}^{-1}
+\]
+\[
+    = \bigp{1 - \sum_{j \ge 1} \frac{z^j}{1 + z^j}}^{-1}
+\]
+
+\problem{8}
+Map each letter $a_j$ in the alphabet $A = \{a_1, \ldots, a_r\}$, to the summand $j$. Since Smirnov words cannot have two consecutive equal letters and Carlitz compositions cannot have two consecutive equal summands, there is a bijection between them. From the chapter, the generating function for Smirnov words is
+\[
+    S(v_1, \ldots, v_r) = \bigp{1 - \sum_{j = 1}^r \frac{v_j}{1 + v_j}}^{-1}.
+\]
+In a composition, a summand of size $j$ contributes $z^j$ to the generating function, so we replace $v_j$ with $z^j$:
+\[
+    K^{[r]}(z) = \bigp{1 - \sum_{j = 1}^r \frac{z^j}{1 + z^j}}^{-1}.
+\]
+Finally, taking the limit as $r \to \infty$ gives
+\[
+    K(z) = \bigp{1 - \sum_{j \ge 1} \frac{z^j}{1 + z^j}}^{-1}.
+\]
+
+\problem{14}
+Since an increasing binary tree consists of a root and either no children, one left/right subtree, or two subtrees, the root must contain the smallest label. So we use the boxed labeled product:
+\[
+    I(z) = \int_0^z (1 + 2I(t) + I(t)^2) \, dt = \int_0^z (1 + I(t))^2 \, dt.
+\]
+A tree with height at most $h + 1$ has a root with up to two subtrees of height at most $h$, so
+\[
+    I^{[h + 1]}(z) = \int_0^z \bigp{1 + I^{[h]}(t)}^2 \, dt,
+\]
+with base case
+\[
+    I^{[0]}(z) = z.
+\]
+
+\problem{15}
+The collection of cycles with length $\le h$ has the generating function
+\[
+    \sum_{k = 1}^h \frac{z^k}{k}.
+\]
+Since each item in the cycle is a tree, we can substitute $T(z)$:
+\[
+    \sum_{k = 1}^h \frac{T(z)^k}{k}.
+\]
+A set of these cycles gives
+\[
+    \exp\bigp{\sum_{k = 1}^h \frac{T(z)^k}{k}}.
+\]
+
+\problem{16}
+There are $n^{n - 1}$ rooted labeled trees of size $n$, so restricting them to have size at most $h$ gives
+\[
+    T(z) = \sum_{n = 1}^h n^{n - 1} \frac{z^n}{n!}.
+\]
+Since a function graph is a set of connected components, the generating function is
+\[
+    \exp \bigp{\log \frac{1}{1 - T(z)}} = \bigp{1 - \sum_{n = 1}^h n^{n - 1} \frac{z^n}{n!}}^{-1}.
+\]
+
+\end{document}

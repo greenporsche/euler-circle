@@ -1,0 +1,205 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pgffor}
+
+\foreach \x in {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z}{
+  \expandafter\xdef\csname mc\x\endcsname{\noexpand\mathcal{\x}}
+}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\newcommand{\seq}{\mathrm{SEQ}}
+\newcommand{\set}{\mathrm{SET}}
+\newcommand{\cyc}{\mathrm{CYC}}
+
+\newcommand{\bigp}[1]{\left(#1\right)}
+\newcommand{\ang}[1]{\langle #1 \rangle}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\problem}[1]{\section*{Problem #1}}
+\renewcommand{\part}[1]{\subsection*{Part (#1)}}
+
+
+\title{Generating Functions 7}
+\author{Siddharth K}
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+
+\problem{1}
+The bivariate generating function is
+\[
+    C(z, u) = \frac{1 - z}{1 - z(1 + u)} = \frac{1}{1 - z(1 + u)} - \frac{z}{1 - z(1 + u)}
+\]
+\[
+    = \sum_{n \ge 0} (1 + u)^nz^n - \sum_{n \ge 1} (1 + u)^{n - 1}z^n,
+\]
+so the horizontal generating function is
+\[
+    C_n(u) = [z^n]C(z, u) = (1 + u)^n - (1 + u)^{n - 1}
+\]
+\[
+    = (1 + u)^{n - 1}((1 + u) - 1) = u(1 + u)^{n - 1}.
+\]
+Also, we can rewrite $C(z, u)$ as
+\[
+    C(z, u) = \frac{1 - z}{(1 - z)(1 - \frac{zu}{1 - z})} = \frac{1}{1 - \frac{zu}{1 - z}} = \sum_{k \ge 0} \frac{z^k}{(1 - z)^k}u^k,
+\]
+so the vertical generating function is
+\[
+    C^{\ang{k}}(z) = \frac{z^k}{(1 - z)^k}.
+\]
+
+\problem{2}
+From problem 1,
+\[
+    C_n(u) = u(1 + u)^{n - 1},
+\]
+so
+\[
+    P_n(u) = \frac{C_n(u)}{C_n(1)} = \frac{u(1 + u)^{n - 1}}{2^{n - 1}}.
+\]
+The $r$'th factorial moment is
+\[
+    P_n^{(r)}(1) = \frac{(n - 1)_{\underline{r}}}{2^r} + \frac{r(n - 1)_{\underline{r}}}{2^{r - 1}},
+\]
+from which the $r$'th power moment is
+\[
+    \E(X^r) = \sum_{j = 0}^r \begin{Bmatrix}r \\ j\end{Bmatrix} P_n^{(r)}(1).
+\]
+
+\problem{3}
+The generating function for positive integers is $I(z) = \frac{z}{1 - z}$, but to mark parts equal to $r$, we can replace $z^r$ with $uz^r$:
+\[
+    I(z, u) = \frac{z}{1 - z} - z^r + uz^r,
+\]
+so the generating function for compositions is
+\[
+    C(z, u) = \frac{1}{1 - I(z, u)} = \frac{1}{1 - \frac{z}{1 - z} + z^r - uz^r}.
+\]
+To extract the coefficient of $u^k$, we can factor out the part that doesn't depend on $u$:
+\[
+    C(z, u) = \frac{1}{1 - \frac{z}{1 - z} + z^r} \cdot \frac{1}{1 - \frac{uz^r}{1 - \frac{z}{1 - z} + z^r}} = \sum_{k \ge 0} \frac{u^k z^{rk}}{(1 - \frac{z}{1 - z} + z^r)^{k + 1}},
+\]
+therefore
+\[
+    [u^k]C(z, u) = \frac{z^{rk}}{(1 - \frac{z}{1 - z} + z^r)^{k + 1}}.
+\]
+Now extracting the $z^n$ coefficient, we get
+\[
+    [z^nu^k]C(z, u) = [z^n]\frac{z^{rk}}{(1 - \frac{z}{1 - z} + z^r)^{k + 1}}
+\]
+\[
+    = [z^{n - rk}]\frac{1}{(1 - \frac{z}{1 - z} + z^r)^{k + 1}}.
+\]
+
+\problem{5}
+A fixed point is a cycle of length $1$, so we can replace $z$ with $uz$:
+\[
+    P(z, u) = \exp\bigp{uz + \sum_{k \ge 2}\frac{z^k}{k}} = \exp(uz - \log(1 - z) - z)
+\]
+\[
+    = \exp{(u - 1)z} \cdot \exp(-\log(1 - z)) = \frac{e^{(u - 1)z}}{1 - z}.
+\]
+
+\problem{7}
+Marking each even-length cycle with $u$, we get
+\[
+    P(z, u) = \exp\bigp{\sum_{k \text{ odd}} \frac{z^k}{k} + u\sum_{k \text{ even}} \frac{z^k}{k}},
+\]
+and since $\sum_{k \text{ even}} \frac{z^k}{k} = -\frac{1}{2}\log(1 - z^2)$
+\[
+    P(z, u) = \exp\bigp{\bigp{-\log(1 - z) + \frac{1}{2}\log(1 - z^2)} + u\bigp{\frac{1}{2}\log(1 - z^2)}}
+\]
+\[
+    = \exp\bigp{\frac{1}{2}\log\bigp{\frac{1 + z}{1 - z}} - \frac{u}{2}\log(1 - z^2)}
+\]
+\[
+    = \exp\bigp{\frac{1}{2}\log{1 + z}{1 - z}}\exp\bigp{-\frac{u}{2}\log(1 - z^2)}
+\]
+\[
+    = \sqrt{\frac{1 + z}{1 - z}}(1 - z^2)^{-u/2}.
+\]
+
+\problem{8}
+\part{a}
+\[
+    \sum_{n \ge 1} \frac{z^n}{1 - z^n} = \sum_{n, k \ge 1} z^n z^{n(k - 1)} = \sum_{n, k \ge 1} z^{nk} = \sum_{n \ge 1} \sum_{d \mid n} z^n = \sum_{n \ge 1} d(n) z^n.
+\]
+
+\part{b}
+\[
+    \sum_{n \ge 1} \mu(n) \frac{z^n}{1 - z^n} = \sum_{n, k \ge 1} \mu(n) z^{nk} = \sum_{n \ge 1} z^n \sum_{d \mid n} \mu(d) = z.
+\]
+The last step is true because $\sum_{d \mid n} \mu(d)$ is $1$ for $n = 1$ and $0$ otherwise.
+
+\part{c}
+\[
+    \sum_{n \ge 1} \phi(n) \frac{z^n}{1 - z^n} = \sum_{n, k \ge 1} \phi(n) z^{nk} = \sum_{n \ge 1} z^n \sum_{d \mid n} \phi(d) = \sum_{n \ge 1} nz^n,
+\]
+since $\sum_{d \mid n} \phi(d) = n$. Call that sum $S$, then
+\[
+    S = \sum_{n \ge 1} nz^n, \quad zS = \sum_{n \ge 1} nz^{n + 1} = \sum_{n \ge 2} (n - 1)z^n,
+\]
+\[
+    (1 - z)S = \sum_{n \ge 1} nz^n - \sum_{n \ge 2} (n - 1)z^n = \sum_{n \ge 1} z^n = \frac{1}{1 - z},
+\]
+\[
+    S = \frac{1}{(1 - z)^2}.
+\]
+
+\part{d}
+\[
+    \sum_{n \ge 1} \lambda(n) \frac{z^n}{1 - z^n} = \sum_{n, k \ge 1} \lambda(n) z^{nk} = \sum_{n \ge 1} z^n \sum_{d \mid n} \lambda(d).
+\]
+We claim that $\sum_{d \mid n} \lambda(d)$ is $1$ if $n$ is a perfect square and $0$ otherwise. Let $n = p_1^{e_1}\cdots p_r^{e_r}$. Then every divisor $d \mid n$ has the form $p_1^{a_1}\cdots p_r^{a_r}$. Then
+\[
+    \sum_{d \mid n} \lambda(d) = \prod_{i = 1}^r \bigp{\sum_{a_i = 0}^{e_i} (-1)^{a_i}}.
+\]
+Each factor, $\sum_{a_i = 0}^{e_i} (-1)^{a_i}$, is $1$ when $e_i$ is even and $0$ when $e_i$ is odd. So if even one is odd, the product is $0$, and otherwise, the product is $1$. But all the exponents are even iff $n$ is a perfect square, so the product is $1$ iff $n$ is a perfect square.
+
+Therefore,
+\[
+    \sum_{n \ge 1} z^n \sum_{d \mid n} \lambda(d) = \sum_{n \ge 1} z^{n^2}.
+\]
+
+\problem{9}
+The ordinary generating function for integer partitions is
+\[
+    P(z) = \prod_{j \ge 1} \frac{1}{1 - z^j}.
+\]
+We can mark the terms that correspond to parts of size $r$ by replacing $\frac{1}{1 - z^r}$ with $\frac{1}{1 - uz^r}$:
+\[
+    P(z, u) = P(z) \frac{1 - z^r}{1 - uz^r}.
+\]
+Differentiating with respect to $u$ gives
+\[
+    \frac{\partial}{\partial u} P(z, u) = P(z)(1 - z^r)\frac{z^r}{(1 - uz^r)^2}.
+\]
+Setting $u = 1$ gives
+\[
+    \Omega(z) = P(z)(1 - z^r)\frac{z^r}{(1 - z^r)^2} = P(z)\frac{z^r}{1 - z^r}
+\]
+\[
+    = P(z)\sum_{k \ge 1} z^{kr} = \bigp{\sum_{m \ge 0} p_mz^m}\bigp{\sum_{k \ge 1} z^{kr}}.
+\]
+The coefficient of $z^n$ is
+\[
+    [z^n]\Omega(z) = \sum_{k \ge 1}p_{n - kr}.
+\]
+Finally, the expected value is
+\[
+    \frac{[z^n]\Omega(z)}{[z^n]P(z)} = \frac{1}{p_n}\sum_{k \ge 1}p_{n - kr}.
+\]
+
+\end{document}

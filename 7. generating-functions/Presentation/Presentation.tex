@@ -1,0 +1,415 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Boadilla}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\usepackage{amsmath, amssymb, booktabs, tikz}
+
+\newcommand{\PP}{\mathbb{P}}
+
+\tikzset{
+    tree vertex/.style = {circle, fill = black, inner sep = 0pt, minimum size = 4pt},
+    tree root/.style = {tree vertex, fill = structure.fg, minimum size = 6pt}
+}
+
+\title[Root Degrees in Random Trees]{Limit Laws for Root Degrees in Random Trees}
+% \subtitle{Plane trees, Cayley trees, and size biasing}
+\author{Siddharth Krishna}
+\date{November 2026}
+
+\begin{document}
+
+% Opening question (about 1.5 minutes).
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{The main question}
+    A \emph{rooted tree} is a tree with one distinguished vertex, called the root.
+    The root degree is the number of children of that vertex.
+
+    \begin{center}
+        \begin{tikzpicture}[thick]
+            \node[tree root, label = above:{\small root}] (r) at (0, 0) {};
+            \node[tree vertex] (a) at (-0.85, -0.65) {};
+            \node[tree vertex] (b) at (0.85, -0.65) {};
+            \node[tree vertex] (c) at (-1.25, -1.3) {};
+            \node[tree vertex] (d) at (-0.45, -1.3) {};
+            \node[tree vertex] (e) at (0.85, -1.3) {};
+            \draw (r) -- (a) (r) -- (b) (a) -- (c) (a) -- (d) (b) -- (e);
+            \node[right] at (1.3, -0.65) {Root degree $= 2$};
+        \end{tikzpicture}
+    \end{center}
+
+    \begin{block}{The question}
+        Pick a tree uniformly at random from a family of trees with $n$ vertices.
+        If $X_n$ is its root degree, what happens to $\PP(X_n = k)$ as $n \to \infty$ for a fixed $k$?
+    \end{block}
+    % For n > 1, the root has at least one child.
+\end{frame}
+
+% Plane trees and the counting method (about 5.5 minutes).
+\begin{frame}{Plane trees}
+    In a plane tree, the children of each vertex have a left-to-right order.
+
+    \medskip
+    A tree consists of a root and an ordered list of smaller plane trees.
+    Let $T_P(z)$ be the ordinary generating function, with $z$ marking vertices.
+
+    \[
+        T_P(z)
+            = z\bigl(1 + T_P(z) + T_P(z)^2 + \cdots\bigr)
+            = \frac{z}{1 - T_P(z)}.
+    \]
+
+    The root contributes $z$.
+    A list of $k$ subtrees contributes $T_P(z)^k$.
+\end{frame}
+
+\begin{frame}{Marking the root degree}
+    Put a factor of $u$ on each child of the root:
+    \[
+        T_P(z, u)
+            = z \sum_{k \ge 0} u^k T_P(z)^k
+            = \frac{z}{1 - u T_P(z)}.
+    \]
+
+    The attached subtrees still use $T_P(z)$, since $u$ tracks only the children of the original root.
+    Setting $u = 1$ gives back $T_P(z)$.
+
+    \begin{block}{Probability}
+        For either tree family, let $T(z, u)$ be its generating function with the root degree marked.
+        Then
+        \[
+            \PP(X_n = k)
+                = \frac{[z^n u^k] T(z, u)}{[z^n] T(z, 1)}.
+        \]
+    \end{block}
+\end{frame}
+
+\begin{frame}{Lagrange inversion}
+    \begin{block}{Coefficient formula}
+        If $T(z) = z \Phi(T(z))$ and $\Phi(0) \ne 0$, then for $m, k \ge 1$,
+        \[
+            [z^m] T(z)^k = \frac{k}{m} [t^{m - k}] \Phi(t)^m.
+        \]
+    \end{block}
+
+    We will use this twice for each family:
+    \begin{itemize}
+        \item To count all trees, extract $[z^n] T(z)$.
+        \item To count trees with root degree $k$, remove the root's factor of $z$ and extract $[z^{n - 1}] T(z)^k$.
+    \end{itemize}
+
+    For plane trees, $\Phi(t) = (1 - t)^{-1}$, so the remaining coefficients are binomial coefficients.
+\end{frame}
+
+\begin{frame}{Counting plane trees}
+    The total number of plane trees on $n$ vertices is a Catalan number:
+    \[
+        [z^n] T_P(z)
+            = \frac{1}{n} [t^{n - 1}] (1 - t)^{-n}
+            = \frac{1}{n} \binom{2n - 2}{n - 1}
+            = C_{n - 1}.
+    \]
+
+    For root degree $k$, we take the $u^k$ term, which is $z T_P(z)^k$:
+    \[
+        [z^n u^k] T_P(z, u)
+            = \frac{k}{n - 1} [t^{n - k - 1}] (1 - t)^{-(n - 1)}
+            = \frac{k}{n - 1} \binom{2n - k - 3}{n - k - 1}.
+    \]
+
+    The second formula is for $n \ge 2$ and $1 \le k \le n - 1$.
+\end{frame}
+
+\begin{frame}{The five plane trees on four vertices}
+    \begin{center}
+        \begin{tikzpicture}[thick, x = 1cm, y = 1cm]
+            \begin{scope}
+                \node[tree root] (r) at (0, 0) {};
+                \node[tree vertex] (a) at (0, -0.55) {};
+                \node[tree vertex] (b) at (0, -1.1) {};
+                \node[tree vertex] (c) at (0, -1.65) {};
+                \draw (r) -- (a) -- (b) -- (c);
+            \end{scope}
+            \begin{scope}[xshift = 1.6cm]
+                \node[tree root] (r) at (0, 0) {};
+                \node[tree vertex] (a) at (0, -0.55) {};
+                \node[tree vertex] (b) at (-0.38, -1.1) {};
+                \node[tree vertex] (c) at (0.38, -1.1) {};
+                \draw (r) -- (a) -- (b) (a) -- (c);
+            \end{scope}
+            \begin{scope}[xshift = 4cm]
+                \node[tree root] (r) at (0, 0) {};
+                \node[tree vertex] (a) at (-0.42, -0.55) {};
+                \node[tree vertex] (b) at (0.42, -0.55) {};
+                \node[tree vertex] (c) at (-0.42, -1.1) {};
+                \draw (r) -- (a) -- (c) (r) -- (b);
+            \end{scope}
+            \begin{scope}[xshift = 5.6cm]
+                \node[tree root] (r) at (0, 0) {};
+                \node[tree vertex] (a) at (-0.42, -0.55) {};
+                \node[tree vertex] (b) at (0.42, -0.55) {};
+                \node[tree vertex] (c) at (0.42, -1.1) {};
+                \draw (r) -- (a) (r) -- (b) -- (c);
+            \end{scope}
+            \begin{scope}[xshift = 8cm]
+                \node[tree root] (r) at (0, 0) {};
+                \node[tree vertex] (a) at (-0.55, -0.55) {};
+                \node[tree vertex] (b) at (0, -0.55) {};
+                \node[tree vertex] (c) at (0.55, -0.55) {};
+                \draw (r) -- (a) (r) -- (b) (r) -- (c);
+            \end{scope}
+            \node at (0.8, -2.15) {Degree $1$};
+            \node at (4.8, -2.15) {Degree $2$};
+            \node at (8, -2.15) {Degree $3$};
+        \end{tikzpicture}
+    \end{center}
+
+    The count for $k = 2$ gives
+    \[
+        [z^4 u^2] T_P(z, u) = \frac{2}{3} \binom{3}{1} = 2,
+        \qquad
+        \PP(X_4 = 2) = \frac{2}{5}.
+    \]
+\end{frame}
+
+\begin{frame}{The plane tree limit}
+    Divide the count with root degree $k$ by the total count.
+    After canceling factorials,
+    \[
+        \PP(X_n = k)
+            = \frac{\dfrac{k}{n - 1} \binom{2n - k - 3}{n - k - 1}}
+                {\dfrac{1}{n} \binom{2n - 2}{n - 1}}
+            = k \prod_{j = 0}^{k} \frac{n - j}{2n - 2 - j}.
+    \]
+
+    For fixed $k$, there are $k + 1$ factors, and each tends to $1 / 2$.
+
+    \begin{block}{Plane tree limit law}
+        \[
+            \lim_{n \to \infty} \PP(X_n = k) = \frac{k}{2^{k + 1}},
+            \qquad k \ge 1.
+        \]
+        The limiting law of $X_n - 1$ is negative binomial, counting failures before two successes with success probability $1 / 2$.
+    \end{block}
+\end{frame}
+
+% Cayley trees (about 3 minutes).
+\begin{frame}{Cayley trees}
+    A rooted Cayley tree has labeled vertices and unordered children.
+    The root is attached to a \emph{set} of smaller labeled trees.
+
+    \medskip
+    For the exponential generating function $T_C(z)$, a set of $k$ subtrees contributes $T_C(z)^k / k!$.
+    Marking the root degree gives
+    \[
+        T_C(z, u) = z \sum_{k \ge 0} \frac{u^k T_C(z)^k}{k!}
+            = z e^{u T_C(z)},
+        \qquad
+        T_C(z) = z e^{T_C(z)}.
+    \]
+
+    % \begin{block}{The factor of $n!$}
+    %     The number of trees is $n!$ times the coefficient of $z^n$.
+    %     In the probability ratio, the same factor appears on top and bottom.
+    % \end{block}
+\end{frame}
+
+\begin{frame}{Counting Cayley trees}
+    Here $\Phi(t) = e^t$.
+    Lagrange inversion gives
+    \[
+        [z^n] T_C(z)
+            = \frac{1}{n} [t^{n - 1}] e^{n t}
+            = \frac{n^{n - 1}}{n!}.
+    \]
+
+    For root degree $k$, the $u^k$ term gives
+    \[
+        [z^n u^k] T_C(z, u)
+            = \frac{1}{k!} \frac{k}{n - 1} [t^{n - k - 1}] e^{(n - 1) t}
+            = \frac{(n - 1)^{n - k - 1}}{(n - 1)(k - 1)!(n - k - 1)!}.
+    \]
+
+    Dividing and simplifying gives the probability
+    \[
+        \PP(X_n = k)
+            = \binom{n - 2}{k - 1}
+                \left(\frac{1}{n}\right)^{k - 1}
+                \left(1 - \frac{1}{n}\right)^{n - k - 1}.
+    \]
+\end{frame}
+
+\begin{frame}{The Cayley tree limit}
+    The formula says that $X_n - 1$ has a binomial distribution with $n - 2$ trials and success probability $1 / n$.
+
+    \medskip
+    For fixed $k$,
+    \[
+        \binom{n - 2}{k - 1} \frac{1}{n^{k - 1}} \longrightarrow \frac{1}{(k - 1)!},
+        \qquad
+        \left(1 - \frac{1}{n}\right)^{n - k - 1} \longrightarrow e^{-1}.
+    \]
+
+    \begin{block}{Cayley tree limit law}
+        \[
+            \lim_{n \to \infty} \PP(X_n = k) = \frac{e^{-1}}{(k - 1)!},
+            \qquad k \ge 1.
+        \]
+        The limit is $1 + \operatorname{Poisson}(1)$.
+    \end{block}
+\end{frame}
+
+% General framework and proof sketch (about 5 minutes).
+\begin{frame}{Simply generated trees}
+    Give a vertex with $k$ children a weight $\phi_k \ge 0$, with $\phi_0 > 0$.
+    The weight of a plane tree is the product of its vertex weights.
+    Among trees of size $n$, choose a tree with probability proportional to its weight.
+
+    \medskip
+    Put $\Phi(t) = \sum_{k \ge 0} \phi_k t^k$.
+    Decomposing at the root gives
+    \[
+        T(z) = z \Phi(T(z)),
+        \qquad
+        T(z, u) = z \Phi(u T(z)).
+    \]
+
+    \begin{itemize}
+        \item Ordinary plane trees have $\phi_k = 1$, so $\Phi(t) = 1 / (1 - t)$.
+        \item The Cayley EGF has the same form with $\phi_k = 1 / k!$, so $\Phi(t) = e^t$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{The characteristic equation}
+    Think of $z$ as a function of $t = T(z)$:
+    \[
+        z = \frac{t}{\Phi(t)},
+        \qquad
+        \frac{dz}{dt} = \frac{\Phi(t) - t \Phi'(t)}{\Phi(t)^2}.
+    \]
+
+    The derivative vanishes at $t = \tau$ when
+    \[
+        \Phi(\tau) = \tau \Phi'(\tau).
+    \]
+    The corresponding value of $z$ is
+    \[
+        \rho = \frac{\tau}{\Phi(\tau)} = \frac{1}{\Phi'(\tau)}.
+    \]
+
+    Assume $\Phi$ is nonlinear and aperiodic (the positive exponents with nonzero coefficients have gcd $1$).
+    We need a solution $\tau > 0$ inside the radius of convergence of $\Phi$.
+\end{frame}
+
+\begin{frame}{The square-root term}
+    At $t = \tau$, the first derivative of $z = t / \Phi(t)$ vanishes and the second derivative is negative.
+    Locally, $\rho - z$ is proportional to $(\tau - t)^2$ to leading order.
+
+    \medskip
+    Inverting gives a square-root term in $T(z)$:
+    \[
+        T(z) = \tau - \gamma \sqrt{1 - z / \rho} + O(1 - z / \rho),
+        \qquad \gamma > 0.
+    \]
+
+    \begin{block}{According to singularity analysis:}
+        The square-root term determines the leading coefficient growth:
+        \[
+            [z^n] T(z) \sim \frac{\gamma}{2 \sqrt{\pi}} \rho^{-n} n^{-3 / 2}.
+        \]
+    \end{block}
+\end{frame}
+
+\begin{frame}{The general limit law}
+    For root degree $k \ge 1$, take the $u^k$ term:
+    \[
+        \begin{aligned}
+            T_k(z)  &= z \phi_k T(z)^k \\
+                    &= \rho \phi_k \tau^k
+                        - \rho k \phi_k \tau^{k - 1} \gamma \sqrt{1 - z / \rho}
+                        + O(1 - z / \rho).
+        \end{aligned}
+    \]
+
+    For $\phi_k > 0$, dividing the coefficient estimates cancels the common growth factor and leaves $\rho k \phi_k \tau^{k - 1}$.
+    If $\phi_k = 0$, the count is zero.
+
+    \begin{block}{Root degree probabilities and their generating function}
+        \[
+            p_k = \lim_{n \to \infty} \PP(X_n = k) = \frac{k \phi_k \tau^{k - 1}}{\Phi'(\tau)},
+            \qquad
+            P(u) = \sum_{k \ge 1} p_k u^k = \frac{u \Phi'(\tau u)}{\Phi'(\tau)}.
+        \]
+        Since $P(1) = 1$, the limiting probabilities sum to $1$.
+    \end{block}
+\end{frame}
+
+% Comparison and interpretation (about 2.5 minutes).
+\begin{frame}{The two examples side by side}
+    Solve $\Phi(\tau) = \tau \Phi'(\tau)$ in each case, then substitute into $P(u) = \frac{u \Phi'(\tau u)}{\Phi'(\tau)}$.
+
+    \medskip
+    \begin{center}
+        \renewcommand{\arraystretch}{1.45}
+        \begin{tabular}{lcccc}
+            \toprule
+            Tree family & $\Phi(t)$ & $\tau$ & $P(u)$ & Limit mean $P'(1)$ \\
+            \midrule
+            Plane & $1 / (1 - t)$ & $1 / 2$ & $u / (2 - u)^2$ & $3$ \\
+            Cayley & $e^t$ & $1$ & $u e^{u - 1}$ & $2$ \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+
+    \medskip
+    Expanding the two PGFs in powers of $u$ recovers the probabilities we got by counting.
+\end{frame}
+
+\begin{frame}{Where does the factor of $k$ come from?}
+    Normalize the vertex weights at $\tau$ to get an offspring distribution:
+    \[
+        q_k = \frac{\phi_k \tau^k}{\Phi(\tau)},
+        \qquad
+        \sum_{k \ge 0} k q_k = \frac{\tau \Phi'(\tau)}{\Phi(\tau)} = 1.
+    \]
+    The limit assigns probability $p_k = k q_k$ to degree $k$.
+    This is called \emph{size biasing}.
+
+    \begin{block}{Intuition}
+        Think of growing a tree with offspring probabilities $q_k$ and then conditioning on a very large total size.
+        Typically one subtree at the root accounts for most of the vertices.
+        With $k$ children, there are $k$ choices for which subtree is the large one.
+    \end{block}
+    % If asked why conditioning recovers the weighted tree model, multiply the offspring probabilities across vertices.
+    % The factor tau^(n - 1) / Phi(tau)^n is the same for every tree of size n, since the child counts sum to n - 1.
+\end{frame}
+
+% \begin{frame}{Takeaways}
+%     \begin{enumerate}
+%         \item A second variable $u$ lets us count trees by root degree as well as size.
+%         \item The two limit laws have different means, $3$ for plane trees and $2$ for Cayley trees.
+%         \item In the simply generated framework, conditioning on a large tree size weights the root's offspring probabilities by $k$.
+%     \end{enumerate}
+
+%     \vfill
+%     \centering
+%     Thanks for listening!
+% \end{frame}
+
+\begin{frame}{References}
+    \begin{thebibliography}{9}
+        \bibitem{flajolet-sedgewick}
+        Philippe Flajolet and Robert Sedgewick.
+        \newblock \emph{Analytic Combinatorics}.
+        \newblock Cambridge University Press, 2009.
+        \newblock Theorem VII.2 and Example VII.6.
+        \newblock \href{https://algo.inria.fr/flajolet/Publications/book.pdf}{Online edition}.
+    \end{thebibliography}
+\end{frame}
+
+\end{document}

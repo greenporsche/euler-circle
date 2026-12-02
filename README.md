@@ -35,9 +35,9 @@ Techniques for evaluating infinite series and products in closed form, going wel
 Analysis and algebra over the p-adic numbers: p-adic expansions, Hensel's lemma, p-adic power series, Newton polygons, field extensions, and the profinite integers. I also wrote an expository paper on how 2-adic numbers describe feedback with carry shift registers in stream ciphers.
 
 ### 7. [Generating Functions](7.%20generating-functions/)
-*Fall 2026, in progress (6 problem sets + paper summary)*
+*Fall 2026, in progress (9 problem sets + expository paper and presentation)*
 
-Generating functions as a language for counting: the symbolic method, exponential generating functions for labeled objects, Lagrange inversion for trees, and applications to probability. My paper summary previews an expository paper on the root degree of large random trees.
+Generating functions as a language for counting: the symbolic method, exponential generating functions for labeled objects, Lagrange inversion for trees, and applications to probability. I also wrote an expository paper on the root degree of large random trees.
 
 ## About Euler Circle
 
